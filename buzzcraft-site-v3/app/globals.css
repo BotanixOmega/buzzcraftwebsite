@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/* BuzzCraft canonical palette + type system (tokens generate utilities) */
+@theme {
+  --color-paper: #ffffff;
+  --color-mist: #f4f5f7;
+  --color-ink: #1a1a1a;
+  --color-charcoal: #2c2f33;
+  --color-gold: #f5b800;
+  --color-amber: #ffcc33;
+  --color-goldshade: #d4a017;
+  --color-suit: #4a4f55;
+  --color-silver: #e5e8eb;
+  --color-growth: #00c853;
+  --color-navy: #1e2a44;
+  --color-alert: #ff5252;
+
+  --font-display: "Bricolage Grotesque Variable", "Arial Black", system-ui, sans-serif;
+  --font-body: "Instrument Sans Variable", system-ui, -apple-system, sans-serif;
+  --font-mono: "Spline Sans Mono Variable", ui-monospace, "Courier New", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Layout rhythm */
+.container-page {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) { .container-page { padding-inline: 2rem; } }
+
+/* Mono eyebrow with gold tab: section wayfinding */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-suit);
+}
+.eyebrow::before {
+  content: "";
+  width: 1.4rem;
+  height: 0.55rem;
+  background: var(--color-gold);
+  flex: none;
+}
+.eyebrow--light { color: var(--color-silver); }
+
+/* Signature: the gold signal underline */
+.signal {
+  background-image: linear-gradient(var(--color-gold), var(--color-gold));
+  background-repeat: no-repeat;
+  background-size: 100% 0.18em;
+  background-position: 0 92%;
+  padding-bottom: 0.05em;
+}
+
+/* Link underline that grows on hover */
+.link-grow {
+  background-image: linear-gradient(var(--color-goldshade), var(--color-goldshade));
+  background-repeat: no-repeat;
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  transition: background-size 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-grow:hover, .link-grow:focus-visible { background-size: 100% 2px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 650;
+  font-size: 0.95rem;
+  border: 2px solid transparent;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms, background-color 200ms, border-color 200ms;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn-gold { background: var(--color-gold); color: var(--color-ink); }
+.btn-gold:hover { box-shadow: 0 8px 24px -8px rgba(212, 160, 23, 0.55); }
+.btn-ink { background: var(--color-ink); color: #fff; }
+.btn-ink:hover { box-shadow: 0 8px 24px -10px rgba(26, 26, 26, 0.5); }
+.btn-outline { border-color: var(--color-ink); color: var(--color-ink); background: transparent; }
+.btn-outline:hover { background: var(--color-ink); color: #fff; }
+.btn-outline-light { border-color: var(--color-silver); color: #fff; background: transparent; }
+.btn-outline-light:hover { border-color: var(--color-gold); color: var(--color-gold); }
+
+/* Cards */
+.card {
+  background: var(--color-paper);
+  border: 1px solid var(--color-silver);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms, border-color 220ms;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-gold);
+  box-shadow: 0 16px 40px -20px rgba(44, 47, 51, 0.25);
+}
+
+/* Native accordion styling (server-rendered, keyboard accessible) */
+details.faq { border-top: 1px solid var(--color-silver); }
+details.faq:last-of-type { border-bottom: 1px solid var(--color-silver); }
+details.faq > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.1rem 0.25rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+details.faq > summary::-webkit-details-marker { display: none; }
+details.faq > summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  color: var(--color-goldshade);
+  font-size: 1.2rem;
+  flex: none;
+}
+details.faq[open] > summary::after { content: "\2013"; }
+details.faq > div { padding: 0 0.25rem 1.25rem; color: var(--color-suit); max-width: 65ch; }
+
+/* Hero entrance: one orchestrated moment only */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.rise-2 { animation-delay: 120ms; }
+.rise-3 { animation-delay: 240ms; }
+
+/* Signal path draw-in on the FOUND map */
+@keyframes drawPath { to { stroke-dashoffset: 0; } }
+.found-path {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: drawPath 1.6s 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Honest honeypot: hidden from people, visible to bots */
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Focus visibility everywhere */
+:focus-visible {
+  outline: 3px solid var(--color-goldshade);
+  outline-offset: 2px;
+}
+
+::selection { background: var(--color-gold); color: var(--color-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .rise, .found-path { animation: none; opacity: 1; transform: none; stroke-dashoffset: 0; }
+}
